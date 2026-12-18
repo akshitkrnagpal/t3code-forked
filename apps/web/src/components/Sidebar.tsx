@@ -123,6 +123,8 @@ import {
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
+  nestSidebarProjectGroups,
+  resolveSidebarProjectParents,
   resolveSidebarProjectScope,
   filterSidebarProjectScopeKeysByEnvironment,
   resolveSidebarProjectScopeKey,
@@ -1104,6 +1106,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const manualProjectOrder = useClientSettings(
     (settings) => settings.sidebarProjectSortOrder === "manual",
   );
+  const projectParents = useClientSettings((settings) => settings.sidebarProjectParents);
   const folderRowsMultiline = useClientSettings((settings) => settings.boringSidebarMultilineRows);
   const groupTintEnabled = useClientSettings((settings) => settings.sidebarThreadGroupTint);
   const storedRowLayout = useClientSettings((settings) => settings.sidebarRowLayout);
@@ -1220,6 +1223,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   // loaded. The stored keys are left alone, so the scope returns with its project.
   // An archived project's scope reads as all projects, matching the menu.
   const scopeGroups = pickableProjectGroups(projectGroups);
+  const parentByChildProjectKey = resolveSidebarProjectParents(projectGroups, projectParents);
+  const menuScopeGroups = nestSidebarProjectGroups(scopeGroups, parentByChildProjectKey);
   const {
     projectScopeKeys: chosenProjectScopeKeys,
     projectGroups: chosenProjectGroups,
@@ -1229,6 +1234,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     keys: persistedProjectScopeKeys,
     settings: projectGroupingSettings,
     canClearMissingScope: allProjectSnapshotsReady && allProjectConfigsReady,
+    projectParents,
   });
   const isSearchingThreads = threadSearchQuery.trim().length > 0;
   const showRecentSearches = searchFocused && !isSearchingThreads && recentSearches.length > 0;
@@ -3766,7 +3772,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   environments={environments}
                   excludedEnvironmentIds={excludedEnvironmentIds}
                   onChangeEnvironmentFilter={changeEnvironmentFilter}
-                  scopeGroups={scopeGroups}
+                  scopeGroups={menuScopeGroups}
+                  parentByChildProjectKey={parentByChildProjectKey}
                   scopedProjectGroups={scopedProjectGroups}
                   projectScopeKeys={projectScopeKeys}
                   showProjectEnvironments={showProjectEnvironments}

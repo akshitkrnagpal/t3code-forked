@@ -23780,5 +23780,10 @@
   "db7510b9fd01d062": "Substituições",
   "4b0d04596075e4c8": "Todos os repositórios usam a conta padrão. Adicione uma substituição para usar outro login em um proprietário ou repositório.",
   "1c62629150f90c20": "Todos os repositórios deste proprietário",
-  "d474542c17ada902": "Adicionar substituição"
+  "d474542c17ada902": "Adicionar substituição",
+  "284056c827addbb2": "Não foi possível salvar o projeto pai",
+  "f11cf0f6b07c914a": "Projeto pai",
+  "d22fd131ce18c05c": "Outros projetos ficam dentro deste, então ele permanece no nível superior.",
+  "05c652fa1c6c9899": "Mostra este projeto dentro de outro no menu de projetos. Escolher o pai também lista as threads deste projeto.",
+  "a87212dee280b4c9": "Nenhum"
 }

@@ -146,26 +146,89 @@ export function filterSidebarProjectScopeKeysByEnvironment(input: {
 }
 
 export function resolveSidebarProjectScope(
-  input: Parameters<typeof resolveSidebarProjectScopeKeys>[0],
+  input: Parameters<typeof resolveSidebarProjectScopeKeys>[0] & {
+    readonly projectParents?: Readonly<Record<string, string>>;
+  },
 ) {
   const projectScopeKeys = resolveSidebarProjectScopeKeys(input).filter(
     (key) => !input.groups.some((group) => group.projectKey === key && group.archived),
   );
-  const projectGroups =
-    projectScopeKeys.length === 0
-      ? []
-      : pickableProjectGroups(input.groups).filter((group) =>
-          projectScopeKeys.includes(group.projectKey),
-        );
+  const pickable = projectScopeKeys.length === 0 ? [] : pickableProjectGroups(input.groups);
+  const projectGroups = pickable.filter((group) => projectScopeKeys.includes(group.projectKey));
+  // A parent's scope also lists its children's threads.
+  const parentByChild = resolveSidebarProjectParents(input.groups, input.projectParents);
+  const childGroups = pickable.filter((group) => {
+    const parentKey = parentByChild.get(group.projectKey);
+    return parentKey !== undefined && projectScopeKeys.includes(parentKey);
+  });
+  const listedGroups = [...projectGroups, ...childGroups];
   const scopedProjectKeys =
     projectGroups.length === 0
       ? null
       : new Set(
-          projectGroups.flatMap((group) =>
+          listedGroups.flatMap((group) =>
             group.memberProjectRefs.map((ref) => `${ref.environmentId}:${ref.projectId}`),
           ),
         );
   return { projectScopeKeys, projectGroups, scopedProjectKeys };
+}
+
+/**
+ * The parent links that apply: both projects exist and are open, and the child has no children of
+ * its own, which keeps nesting one level deep and drops cycles. Anything else leaves the child at
+ * the top level.
+ */
+export function resolveSidebarProjectParents(
+  groups: ReadonlyArray<Pick<SidebarProjectSnapshot, "projectKey" | "archived">>,
+  projectParents: Readonly<Record<string, string>> | undefined,
+): ReadonlyMap<string, string> {
+  const resolved = new Map<string, string>();
+  if (!projectParents) return resolved;
+  const openKeys = new Set(
+    groups.filter((group) => !group.archived).map((group) => group.projectKey),
+  );
+  const links = Object.entries(projectParents).filter(
+    ([childKey, parentKey]) =>
+      childKey !== parentKey && openKeys.has(childKey) && openKeys.has(parentKey),
+  );
+  const parentKeys = new Set(links.map(([, parentKey]) => parentKey));
+  for (const [childKey, parentKey] of links) {
+    if (!parentKeys.has(childKey)) resolved.set(childKey, parentKey);
+  }
+  return resolved;
+}
+
+/** Moves each child right after its parent, keeping every other project in place. */
+export function nestSidebarProjectGroups<TGroup extends Pick<SidebarProjectSnapshot, "projectKey">>(
+  groups: ReadonlyArray<TGroup>,
+  parentByChild: ReadonlyMap<string, string>,
+): TGroup[] {
+  if (parentByChild.size === 0) return [...groups];
+  const listedKeys = new Set(groups.map((group) => group.projectKey));
+  const childrenByParent = new Map<string, TGroup[]>();
+  for (const group of groups) {
+    const parentKey = parentByChild.get(group.projectKey);
+    if (parentKey === undefined || !listedKeys.has(parentKey)) continue;
+    const children = childrenByParent.get(parentKey) ?? [];
+    children.push(group);
+    childrenByParent.set(parentKey, children);
+  }
+  return groups.flatMap((group) => {
+    const parentKey = parentByChild.get(group.projectKey);
+    if (parentKey !== undefined && listedKeys.has(parentKey)) return [];
+    return [group, ...(childrenByParent.get(group.projectKey) ?? [])];
+  });
+}
+
+export function withSidebarProjectParent(
+  parents: Readonly<Record<string, string>> | undefined,
+  childKey: string,
+  parentKey: string | null,
+): Record<string, string> {
+  const next = { ...parents };
+  if (parentKey === null) delete next[childKey];
+  else next[childKey] = parentKey;
+  return next;
 }
 
 // Browser history, thread menus and pull-request actions can all ask for the same

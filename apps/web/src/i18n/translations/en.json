@@ -23463,5 +23463,10 @@
   "db7510b9fd01d062": "Overrides",
   "4b0d04596075e4c8": "Every repository uses the default account. Add an override to use another login for one owner or repository.",
   "1c62629150f90c20": "All of this owner's repositories",
-  "d474542c17ada902": "Add override"
+  "d474542c17ada902": "Add override",
+  "284056c827addbb2": "Could not save parent project",
+  "f11cf0f6b07c914a": "Parent project",
+  "d22fd131ce18c05c": "Other projects sit under this one, so it stays at the top level.",
+  "05c652fa1c6c9899": "Shows this project under another one in the project menu. Choosing the parent also lists this project's threads.",
+  "a87212dee280b4c9": "None"
 }

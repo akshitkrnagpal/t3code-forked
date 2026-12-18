@@ -29,7 +29,9 @@ import {
 } from "@t3tools/client-runtime/state/project-grouping";
 import {
   PROJECT_GROUPING_MODE_LABELS,
+  resolveSidebarProjectParents,
   withProjectGroupingOverride,
+  withSidebarProjectParent,
   type SidebarProjectGroupMember,
   type SidebarProjectSnapshot,
 } from "../../sidebarProjectGrouping";
@@ -156,6 +158,90 @@ function CheckoutGroupingSelect({ member }: { member: SidebarProjectGroupMember 
   );
 }
 
+const NO_PARENT_VALUE = "";
+
+// Parent links are client settings, like grouping overrides, so they need no project write access.
+function ProjectParentRow({
+  group,
+  groups,
+}: {
+  group: SidebarProjectSnapshot;
+  groups: ReadonlyArray<SidebarProjectSnapshot>;
+}) {
+  const gt = useGT();
+  const resolveMessage = useMessages();
+  const projectParents = useClientSettings((settings) => settings.sidebarProjectParents);
+  const parentByChild = resolveSidebarProjectParents(groups, projectParents);
+  const selection = parentByChild.get(group.projectKey) ?? NO_PARENT_VALUE;
+  const hasChildren = [...parentByChild.values()].includes(group.projectKey);
+  // One level deep: a parent can't be a child, and a project with children can't move under one.
+  const candidates = groups.filter(
+    (candidate) =>
+      candidate.projectKey !== group.projectKey &&
+      !candidate.archived &&
+      !candidate.isScratch &&
+      !parentByChild.has(candidate.projectKey),
+  );
+  const labelOf = (key: string) =>
+    key === NO_PARENT_VALUE
+      ? gt`None`
+      : (groups.find((candidate) => candidate.projectKey === key)?.displayName ?? key);
+  const select = (
+    <Select
+      value={selection}
+      disabled={hasChildren}
+      onValueChange={(value) => {
+        if (typeof value !== "string") return;
+        persistClientSettingsUpdate((current) => ({
+          ...current,
+          sidebarProjectParents: withSidebarProjectParent(
+            current.sidebarProjectParents,
+            group.projectKey,
+            value === NO_PARENT_VALUE ? null : value,
+          ),
+        })).catch((error) => {
+          console.error("Failed to save parent project", error);
+          toastManager.add(
+            stackedThreadToast({
+              type: "error",
+              title: gt`Could not save parent project`,
+              description:
+                error instanceof Error
+                  ? (thrownErrorMessage(error, resolveMessage) ?? error.message)
+                  : gt`An error occurred.`,
+            }),
+          );
+        });
+      }}
+    >
+      <SelectTrigger size="sm" aria-label={gt`Parent project`}>
+        <SelectValue>{labelOf(selection)}</SelectValue>
+      </SelectTrigger>
+      <SelectPopup align="end" alignItemWithTrigger={false}>
+        <SelectItem hideIndicator value={NO_PARENT_VALUE}>
+          <T>None</T>
+        </SelectItem>
+        {candidates.map((candidate) => (
+          <SelectItem hideIndicator key={candidate.projectKey} value={candidate.projectKey}>
+            {candidate.displayName}
+          </SelectItem>
+        ))}
+      </SelectPopup>
+    </Select>
+  );
+  return (
+    <SettingsRow
+      title={gt`Parent project`}
+      description={
+        hasChildren
+          ? gt`Other projects sit under this one, so it stays at the top level.`
+          : gt`Shows this project under another one in the project menu. Choosing the parent also lists this project's threads.`
+      }
+      control={select}
+    />
+  );
+}
+
 export type ProjectSettingsCategory = "general" | "source-control" | "project";
 
 interface ProjectSelection {
@@ -259,6 +345,7 @@ export function ProjectSettingsPanel({
     <ProjectDetail
       key={`${selected.projectKey}:${environmentId ?? "all"}:${checkoutKey ?? "all"}`}
       group={scopedGroup}
+      groups={groups}
       allMembers={selected.memberProjects}
       hasOtherMembers={members.length < selected.memberProjects.length}
     />
@@ -267,10 +354,12 @@ export function ProjectSettingsPanel({
 
 function ProjectDetail({
   group,
+  groups,
   allMembers,
   hasOtherMembers,
 }: {
   group: SidebarProjectSnapshot;
+  groups: ReadonlyArray<SidebarProjectSnapshot>;
   /** Pin and archive belong to the whole project, even when one machine is picked. */
   allMembers: ReadonlyArray<SidebarProjectGroupMember>;
   hasOtherMembers: boolean;
@@ -662,6 +751,7 @@ function ProjectDetail({
               </div>
             }
           />
+          {group.isScratch ? null : <ProjectParentRow group={group} groups={groups} />}
           {canOrganize ? (
             <>
               <SettingsRow

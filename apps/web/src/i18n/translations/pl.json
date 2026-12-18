@@ -25474,5 +25474,10 @@
   "db7510b9fd01d062": "Nadpisania",
   "4b0d04596075e4c8": "Każde repozytorium używa konta domyślnego. Dodaj nadpisanie, aby użyć innego loginu dla właściciela lub repozytorium.",
   "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
-  "d474542c17ada902": "Dodaj nadpisanie"
+  "d474542c17ada902": "Dodaj nadpisanie",
+  "284056c827addbb2": "Nie udało się zapisać projektu nadrzędnego",
+  "f11cf0f6b07c914a": "Projekt nadrzędny",
+  "d22fd131ce18c05c": "Inne projekty są pod tym projektem, więc zostaje na najwyższym poziomie.",
+  "05c652fa1c6c9899": "Pokazuje ten projekt pod innym w menu projektów. Wybranie projektu nadrzędnego pokazuje też wątki tego projektu.",
+  "a87212dee280b4c9": "Brak"
 }

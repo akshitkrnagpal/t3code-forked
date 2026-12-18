@@ -501,7 +501,8 @@ export function startThreadNotifications(
   };
 
   const syncProjectScope = () => {
-    const settings = selectProjectGroupingSettings(getClientSettings());
+    const clientSettings = getClientSettings();
+    const settings = selectProjectGroupingSettings(clientSettings);
     const groups = buildSidebarProjectSnapshots(
       {
         projects: registry.get(environmentProjects.projectsAtom),
@@ -516,6 +517,7 @@ export function startThreadNotifications(
       groups,
       keys: useUiStateStore.getState().sidebarProjectScopeKeys,
       settings,
+      projectParents: clientSettings.sidebarProjectParents,
     });
     scopedProjectKeys = scope.scopedProjectKeys;
     closeHiddenPending();

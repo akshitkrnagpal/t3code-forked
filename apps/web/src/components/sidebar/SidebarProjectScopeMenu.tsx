@@ -69,7 +69,9 @@ export interface SidebarProjectScopeMenuProps {
   readonly environments: readonly { environmentId: EnvironmentId; label: string }[];
   readonly excludedEnvironmentIds: ReadonlySet<EnvironmentId>;
   readonly onChangeEnvironmentFilter: (next: ReadonlySet<EnvironmentId>) => void;
+  /** Children already follow their parent. */
   readonly scopeGroups: readonly SidebarProjectSnapshot[];
+  readonly parentByChildProjectKey: ReadonlyMap<string, string>;
   readonly scopedProjectGroups: readonly SidebarProjectSnapshot[];
   readonly projectScopeKeys: readonly string[];
   readonly showProjectEnvironments: boolean;
@@ -91,6 +93,7 @@ export function SidebarProjectScopeMenu({
   excludedEnvironmentIds,
   onChangeEnvironmentFilter,
   scopeGroups,
+  parentByChildProjectKey,
   scopedProjectGroups,
   projectScopeKeys,
   showProjectEnvironments,
@@ -222,6 +225,7 @@ export function SidebarProjectScopeMenu({
     environmentMachineById,
     pinShortcutLabel,
     scopeGroups,
+    parentByChildProjectKey,
   };
 
   return (
@@ -401,6 +405,7 @@ export function SidebarProjectScopeMenu({
             const isSelected = project
               ? projectScopeKeySet.has(key)
               : projectScopeKeys.length === 0;
+            const isNested = normalizedQuery.length === 0 && parentByChildProjectKey.has(key);
             return (
               <ComboboxItem
                 key={key}
@@ -416,6 +421,7 @@ export function SidebarProjectScopeMenu({
                   if (project) handleProjectSettings(event, project);
                 }}
               >
+                {isNested ? <span className="w-3 shrink-0" aria-hidden /> : null}
                 <ProjectScopeRowIcon isSelected={isSelected}>
                   {project ? (
                     <ProjectFavicon

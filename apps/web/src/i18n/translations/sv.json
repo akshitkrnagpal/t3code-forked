@@ -23604,5 +23604,10 @@
   "db7510b9fd01d062": "Åsidosättningar",
   "4b0d04596075e4c8": "Alla repon använder standardkontot. Lägg till en åsidosättning för att använda en annan inloggning för en ägare eller ett repo.",
   "1c62629150f90c20": "Alla repon som ägaren har",
-  "d474542c17ada902": "Lägg till åsidosättning"
+  "d474542c17ada902": "Lägg till åsidosättning",
+  "284056c827addbb2": "Det gick inte att spara överordnat projekt",
+  "f11cf0f6b07c914a": "Överordnat projekt",
+  "d22fd131ce18c05c": "Andra projekt ligger under det här, så det stannar på översta nivån.",
+  "05c652fa1c6c9899": "Visar projektet under ett annat i projektmenyn. När du väljer det överordnade projektet visas även det här projektets trådar.",
+  "a87212dee280b4c9": "Inget"
 }
