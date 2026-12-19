@@ -25479,5 +25479,20 @@
   "f11cf0f6b07c914a": "Projekt nadrzędny",
   "d22fd131ce18c05c": "Inne projekty są pod tym projektem, więc zostaje na najwyższym poziomie.",
   "05c652fa1c6c9899": "Pokazuje ten projekt pod innym w menu projektów. Wybranie projektu nadrzędnego pokazuje też wątki tego projektu.",
-  "a87212dee280b4c9": "Brak"
+  "a87212dee280b4c9": "Brak",
+  "327681699b706e04": "Obszary robocze",
+  "d25bcb99a22707c6": "Wszystkie",
+  "9cdc47e548dd330a": "Nowy obszar roboczy",
+  "121d81f2ec6496fd": "Nie udało się zapisać obszaru roboczego",
+  "cb0d9494d5cc454a": "Nie udało się usunąć obszaru roboczego",
+  "2e7d9ae2117247f8": "Edytuj obszar roboczy",
+  "53f9c8e2d790a3a5": "Praca",
+  "690b200c64262f5d": "Domyślny projekt",
+  "1b2311dffcce4966": "Gdy ten obszar roboczy jest wybrany, pasek boczny pokazuje tylko te projekty. Nowe wątki trafiają do jego domyślnego projektu.",
+  "3a16e63273d7d383": "Projekty",
+  "5e1a41416b259e90": "Domyślny projekt",
+  "aba29e77e52bca46": "Usuń",
+  "3c5f5e578db75d62": "Przełącz obszar roboczy",
+  "65b78fe549b5eb6b": "Bieżący",
+  "769d39ab79534982": "Zarządzaj obszarami roboczymi"
 }

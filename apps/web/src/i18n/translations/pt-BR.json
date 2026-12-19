@@ -23785,5 +23785,20 @@
   "f11cf0f6b07c914a": "Projeto pai",
   "d22fd131ce18c05c": "Outros projetos ficam dentro deste, então ele permanece no nível superior.",
   "05c652fa1c6c9899": "Mostra este projeto dentro de outro no menu de projetos. Escolher o pai também lista as threads deste projeto.",
-  "a87212dee280b4c9": "Nenhum"
+  "a87212dee280b4c9": "Nenhum",
+  "327681699b706e04": "Espaços de trabalho",
+  "d25bcb99a22707c6": "Todos",
+  "9cdc47e548dd330a": "Novo espaço de trabalho",
+  "121d81f2ec6496fd": "Não foi possível salvar o espaço de trabalho",
+  "cb0d9494d5cc454a": "Não foi possível excluir o espaço de trabalho",
+  "2e7d9ae2117247f8": "Editar espaço de trabalho",
+  "53f9c8e2d790a3a5": "Trabalho",
+  "690b200c64262f5d": "Projeto padrão",
+  "1b2311dffcce4966": "Enquanto o espaço de trabalho estiver selecionado, a barra lateral mostra só estes projetos. Novas threads vão para o projeto padrão.",
+  "3a16e63273d7d383": "Projetos",
+  "5e1a41416b259e90": "Projeto padrão",
+  "aba29e77e52bca46": "Excluir",
+  "3c5f5e578db75d62": "Trocar espaço de trabalho",
+  "65b78fe549b5eb6b": "Atual",
+  "769d39ab79534982": "Gerenciar espaços de trabalho"
 }

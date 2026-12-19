@@ -89,6 +89,16 @@ export const DiffLayout = Schema.Literals(["stacked", "split"]);
 export type DiffLayout = typeof DiffLayout.Type;
 const DEFAULT_DIFF_LAYOUT: DiffLayout = "stacked";
 
+// A named set of projects the sidebar can switch to. Keys are sidebar project keys; a member
+// parent also brings its child projects. The default project receives new threads.
+export const SidebarWorkspace = Schema.Struct({
+  id: TrimmedNonEmptyString,
+  name: TrimmedNonEmptyString,
+  projectKeys: Schema.Array(TrimmedNonEmptyString),
+  defaultProjectKey: Schema.NullOr(TrimmedNonEmptyString),
+});
+export type SidebarWorkspace = typeof SidebarWorkspace.Type;
+
 export const SidebarProjectSortOrder = Schema.Literals(["updated_at", "created_at", "manual"]);
 export type SidebarProjectSortOrder = typeof SidebarProjectSortOrder.Type;
 export const DEFAULT_SIDEBAR_PROJECT_SORT_ORDER: SidebarProjectSortOrder = "updated_at";
@@ -617,6 +627,13 @@ export const ClientSettingsSchema = Schema.Struct({
   // at the top level, so stale keys are harmless.
   sidebarProjectParents: Schema.Record(TrimmedNonEmptyString, TrimmedNonEmptyString).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
+  ),
+  sidebarWorkspaces: Schema.Array(SidebarWorkspace).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
+  // Null, or an id no workspace has, shows every project.
+  sidebarActiveWorkspaceId: Schema.NullOr(TrimmedNonEmptyString).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
   ),
   sidebarProjectSortOrder: SidebarProjectSortOrder.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_SIDEBAR_PROJECT_SORT_ORDER)),

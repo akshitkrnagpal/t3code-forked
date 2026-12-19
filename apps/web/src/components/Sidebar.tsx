@@ -148,7 +148,7 @@ import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerAdvanceToNextThread } from "../advanceToNextThread";
 import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { useClientSettings } from "../hooks/useSettings";
+import { persistClientSettingsUpdate, useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import {
@@ -275,6 +275,14 @@ import { onNavigationBlocked } from "../lib/navigationBlockers";
 import { restoreFocusOnThreadReenter } from "../lib/terminalFocus";
 import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
 import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
+import { SidebarWorkspacePills } from "./sidebar/SidebarWorkspacePills";
+import {
+  resolveActiveSidebarWorkspace,
+  resolveSidebarWorkspaceDefaultGroup,
+  selectSidebarWorkspace,
+  sidebarWorkspaceProjectKeys,
+  sidebarWorkspaceScopedProjectRefs,
+} from "../sidebarWorkspaces";
 import {
   composerDraftHasUserContent,
   DraftId,
@@ -1107,6 +1115,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     (settings) => settings.sidebarProjectSortOrder === "manual",
   );
   const projectParents = useClientSettings((settings) => settings.sidebarProjectParents);
+  const workspaces = useClientSettings((settings) => settings.sidebarWorkspaces);
+  const activeWorkspaceId = useClientSettings((settings) => settings.sidebarActiveWorkspaceId);
   const folderRowsMultiline = useClientSettings((settings) => settings.boringSidebarMultilineRows);
   const groupTintEnabled = useClientSettings((settings) => settings.sidebarThreadGroupTint);
   const storedRowLayout = useClientSettings((settings) => settings.sidebarRowLayout);
@@ -1222,19 +1232,48 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   // A scope whose project is gone reads as all projects once every snapshot has
   // loaded. The stored keys are left alone, so the scope returns with its project.
   // An archived project's scope reads as all projects, matching the menu.
-  const scopeGroups = pickableProjectGroups(projectGroups);
   const parentByChildProjectKey = resolveSidebarProjectParents(projectGroups, projectParents);
+  // A workspace narrows every project list below; with no project picked, its projects scope the threads.
+  const activeWorkspace = resolveActiveSidebarWorkspace(workspaces, activeWorkspaceId);
+  // A workspace none of whose projects has loaded yet lists every project rather than none.
+  // Not gated on every snapshot loading: an offline environment would hold that off for good.
+  const workspaceKeys = activeWorkspace
+    ? sidebarWorkspaceProjectKeys(activeWorkspace, parentByChildProjectKey)
+    : null;
+  const workspaceMatchedGroups =
+    workspaceKeys === null
+      ? []
+      : projectGroups.filter((group) => workspaceKeys.has(group.projectKey));
+  const workspaceProjectKeys = workspaceMatchedGroups.length === 0 ? null : workspaceKeys;
+  const workspaceGroups = workspaceProjectKeys === null ? projectGroups : workspaceMatchedGroups;
+  const scopeGroups = pickableProjectGroups(workspaceGroups);
   const menuScopeGroups = nestSidebarProjectGroups(scopeGroups, parentByChildProjectKey);
+  const workspaceDefaultGroup = resolveSidebarWorkspaceDefaultGroup(
+    activeWorkspace,
+    workspaceGroups,
+  );
   const {
     projectScopeKeys: chosenProjectScopeKeys,
     projectGroups: chosenProjectGroups,
-    scopedProjectKeys: chosenScopeProjectKeys,
+    scopedProjectKeys: projectScopeProjectKeys,
   } = resolveSidebarProjectScope({
-    groups: projectGroups,
+    groups: workspaceGroups,
     keys: persistedProjectScopeKeys,
     settings: projectGroupingSettings,
     canClearMissingScope: allProjectSnapshotsReady && allProjectConfigsReady,
     projectParents,
+  });
+  const chosenScopeProjectKeys =
+    projectScopeProjectKeys ??
+    sidebarWorkspaceScopedProjectRefs(
+      workspaceProjectKeys === null ? null : activeWorkspace,
+      workspaceGroups,
+      parentByChildProjectKey,
+    );
+  const selectWorkspace = useStableCallback((workspaceId: string | null) => {
+    clearSelection();
+    scrollSidebarToTop(sidebarContentRef.current);
+    void selectSidebarWorkspace(workspaceId);
   });
   const isSearchingThreads = threadSearchQuery.trim().length > 0;
   const showRecentSearches = searchFocused && !isSearchingThreads && recentSearches.length > 0;
@@ -1329,7 +1368,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (!revealWidensScope) return;
     clearSelection();
     setPersistedProjectScopeKeys([]);
-  }, [clearSelection, revealWidensScope, setPersistedProjectScopeKeys]);
+    if (activeWorkspaceId !== null) {
+      void persistClientSettingsUpdate((current) => ({
+        ...current,
+        sidebarActiveWorkspaceId: null,
+      }));
+    }
+  }, [activeWorkspaceId, clearSelection, revealWidensScope, setPersistedProjectScopeKeys]);
   const revealActiveRow = useActiveRowReveal(routeReveal, routeRevealKey, routeKeyInPlace);
   const [departingThreadKey, setDepartingThreadKey] = useState<string | null>(null);
   if (departingThreadKey !== null && departingThreadKey !== routeThreadKey) {
@@ -3706,7 +3751,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           ? scopeGroups
           : boringSidebarEnabled
             ? []
-            : scopedProjectGroups,
+            : scopedProjectGroups.length === 0 && workspaceDefaultGroup
+              ? [workspaceDefaultGroup]
+              : scopedProjectGroups,
       viewed,
     });
     if (scopedProjectRef) {
@@ -3765,6 +3812,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               if (showRecentSearches) setSearchHighlightKey(null);
             }}
           >
+            <SidebarWorkspacePills
+              workspaces={workspaces}
+              activeWorkspaceId={activeWorkspace?.id ?? null}
+              projectGroups={nestSidebarProjectGroups(
+                pickableProjectGroups(projectGroups),
+                parentByChildProjectKey,
+              )}
+              parentByChildProjectKey={parentByChildProjectKey}
+              onSelect={selectWorkspace}
+            />
             <SidebarThreadHeader
               hasProjects={projects.length > 0 || excludedIds.length > 0}
               projectScope={

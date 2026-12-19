@@ -23776,5 +23776,20 @@
   "f11cf0f6b07c914a": "Proyecto principal",
   "d22fd131ce18c05c": "Otros proyectos están dentro de este, así que se queda en el nivel superior.",
   "05c652fa1c6c9899": "Muestra este proyecto dentro de otro en el menú de proyectos. Al elegir el principal también se listan los hilos de este proyecto.",
-  "a87212dee280b4c9": "Ninguno"
+  "a87212dee280b4c9": "Ninguno",
+  "327681699b706e04": "Espacios de trabajo",
+  "d25bcb99a22707c6": "Todos",
+  "9cdc47e548dd330a": "Nuevo espacio de trabajo",
+  "121d81f2ec6496fd": "No se pudo guardar el espacio de trabajo",
+  "cb0d9494d5cc454a": "No se pudo eliminar el espacio de trabajo",
+  "2e7d9ae2117247f8": "Editar espacio de trabajo",
+  "53f9c8e2d790a3a5": "Trabajo",
+  "690b200c64262f5d": "Proyecto predeterminado",
+  "1b2311dffcce4966": "Mientras el espacio de trabajo esté seleccionado, la barra lateral solo muestra estos proyectos. Los hilos nuevos van a su proyecto predeterminado.",
+  "3a16e63273d7d383": "Proyectos",
+  "5e1a41416b259e90": "Proyecto predeterminado",
+  "aba29e77e52bca46": "Eliminar",
+  "3c5f5e578db75d62": "Cambiar de espacio de trabajo",
+  "65b78fe549b5eb6b": "Actual",
+  "769d39ab79534982": "Gestionar espacios de trabajo"
 }

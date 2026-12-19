@@ -49,8 +49,13 @@ import { toastManager } from "./ui/toast";
 import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectSnapshots,
+  resolveSidebarProjectParents,
   resolveSidebarProjectScope,
 } from "../sidebarProjectGrouping";
+import {
+  resolveActiveSidebarWorkspace,
+  sidebarWorkspaceScopedProjectRefs,
+} from "../sidebarWorkspaces";
 import { useUiStateStore } from "../uiStateStore";
 import { environmentProjects } from "../state/projects";
 import { primaryEnvironmentIdAtom } from "../state/primaryEnvironment";
@@ -519,7 +524,17 @@ export function startThreadNotifications(
       settings,
       projectParents: clientSettings.sidebarProjectParents,
     });
-    scopedProjectKeys = scope.scopedProjectKeys;
+    // Like the sidebar: a picked project scopes, otherwise the active workspace does.
+    scopedProjectKeys =
+      scope.scopedProjectKeys ??
+      sidebarWorkspaceScopedProjectRefs(
+        resolveActiveSidebarWorkspace(
+          clientSettings.sidebarWorkspaces,
+          clientSettings.sidebarActiveWorkspaceId,
+        ),
+        groups,
+        resolveSidebarProjectParents(groups, clientSettings.sidebarProjectParents),
+      );
     closeHiddenPending();
   };
   const unsubscribeProjectScope = useUiStateStore.subscribe((state, previous) => {

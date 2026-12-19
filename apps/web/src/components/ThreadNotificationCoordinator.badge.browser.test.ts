@@ -90,6 +90,9 @@ vi.mock(import("../hooks/useSettings"), async (original) => ({
     inAppNotificationsEnabled: state.inApp,
     sidebarProjectGroupingMode: "repository",
     sidebarProjectGroupingOverrides: {},
+    sidebarProjectParents: {},
+    sidebarWorkspaces: [],
+    sidebarActiveWorkspaceId: null,
   })) as never,
 }));
 vi.mock(import("../threadNotifications"), async (original) => ({

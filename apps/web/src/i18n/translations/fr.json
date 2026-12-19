@@ -23884,5 +23884,20 @@
   "f11cf0f6b07c914a": "Projet parent",
   "d22fd131ce18c05c": "D’autres projets sont rangés sous celui-ci, il reste donc au premier niveau.",
   "05c652fa1c6c9899": "Affiche ce projet sous un autre dans le menu des projets. Choisir le parent affiche aussi les fils de ce projet.",
-  "a87212dee280b4c9": "Aucun"
+  "a87212dee280b4c9": "Aucun",
+  "327681699b706e04": "Espaces de travail",
+  "d25bcb99a22707c6": "Tous",
+  "9cdc47e548dd330a": "Nouvel espace de travail",
+  "121d81f2ec6496fd": "Impossible d’enregistrer l’espace de travail",
+  "cb0d9494d5cc454a": "Impossible de supprimer l’espace de travail",
+  "2e7d9ae2117247f8": "Modifier l’espace de travail",
+  "53f9c8e2d790a3a5": "Travail",
+  "690b200c64262f5d": "Projet par défaut",
+  "1b2311dffcce4966": "Tant que l’espace de travail est sélectionné, la barre latérale n’affiche que ces projets. Les nouveaux fils vont dans son projet par défaut.",
+  "3a16e63273d7d383": "Projets",
+  "5e1a41416b259e90": "Projet par défaut",
+  "aba29e77e52bca46": "Supprimer",
+  "3c5f5e578db75d62": "Changer d’espace de travail",
+  "65b78fe549b5eb6b": "Actuel",
+  "769d39ab79534982": "Gérer les espaces de travail"
 }

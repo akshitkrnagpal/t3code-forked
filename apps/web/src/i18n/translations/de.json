@@ -23847,5 +23847,20 @@
   "f11cf0f6b07c914a": "Übergeordnetes Projekt",
   "d22fd131ce18c05c": "Andere Projekte liegen unter diesem, daher bleibt es auf oberster Ebene.",
   "05c652fa1c6c9899": "Zeigt dieses Projekt im Projektmenü unter einem anderen an. Wer das übergeordnete Projekt wählt, sieht auch die Threads dieses Projekts.",
-  "a87212dee280b4c9": "Keines"
+  "a87212dee280b4c9": "Keines",
+  "327681699b706e04": "Arbeitsbereiche",
+  "d25bcb99a22707c6": "Alle",
+  "9cdc47e548dd330a": "Neuer Arbeitsbereich",
+  "121d81f2ec6496fd": "Arbeitsbereich konnte nicht gespeichert werden",
+  "cb0d9494d5cc454a": "Arbeitsbereich konnte nicht gelöscht werden",
+  "2e7d9ae2117247f8": "Arbeitsbereich bearbeiten",
+  "53f9c8e2d790a3a5": "Arbeit",
+  "690b200c64262f5d": "Standardprojekt",
+  "1b2311dffcce4966": "Solange der Arbeitsbereich gewählt ist, zeigt die Seitenleiste nur diese Projekte. Neue Threads landen im Standardprojekt.",
+  "3a16e63273d7d383": "Projekte",
+  "5e1a41416b259e90": "Standardprojekt",
+  "aba29e77e52bca46": "Löschen",
+  "3c5f5e578db75d62": "Arbeitsbereich wechseln",
+  "65b78fe549b5eb6b": "Aktuell",
+  "769d39ab79534982": "Arbeitsbereiche verwalten"
 }

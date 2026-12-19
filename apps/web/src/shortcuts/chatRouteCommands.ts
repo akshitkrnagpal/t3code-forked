@@ -1,4 +1,8 @@
 import { AuthPreviewOperateScope, type EnvironmentId } from "@t3tools/contracts";
+import {
+  resolveActiveSidebarWorkspace,
+  resolveSidebarWorkspaceDefaultGroup,
+} from "../sidebarWorkspaces";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg, mSource, type M } from "gt-react";
 
@@ -168,6 +172,14 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
         const { activeThread, activeDraftThread } = readThreadContext();
         const visibleGroups = pickableProjectGroups(groups);
         const hasEnvironmentFilter = excludedEnvironmentIds.size > 0;
+        const scopedGroups = visibleGroups.filter((group) => scopeKeys.includes(group.projectKey));
+        const workspaceDefaultGroup = resolveSidebarWorkspaceDefaultGroup(
+          resolveActiveSidebarWorkspace(
+            settings.sidebarWorkspaces,
+            settings.sidebarActiveWorkspaceId,
+          ),
+          groups,
+        );
         const scopedProjectRef = resolveScopedNewThreadProjectRef({
           shiftKey: false,
           scopedProjectGroups:
@@ -175,7 +187,9 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
               ? visibleGroups
               : settings.boringSidebarEnabled
                 ? []
-                : visibleGroups.filter((group) => scopeKeys.includes(group.projectKey)),
+                : scopedGroups.length === 0 && workspaceDefaultGroup
+                  ? [workspaceDefaultGroup]
+                  : scopedGroups,
           viewed: activeThread ?? activeDraftThread,
         });
         if (scopedProjectRef) {

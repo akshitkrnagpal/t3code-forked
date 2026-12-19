@@ -23468,5 +23468,20 @@
   "f11cf0f6b07c914a": "Parent project",
   "d22fd131ce18c05c": "Other projects sit under this one, so it stays at the top level.",
   "05c652fa1c6c9899": "Shows this project under another one in the project menu. Choosing the parent also lists this project's threads.",
-  "a87212dee280b4c9": "None"
+  "a87212dee280b4c9": "None",
+  "327681699b706e04": "Workspaces",
+  "d25bcb99a22707c6": "All",
+  "9cdc47e548dd330a": "New workspace",
+  "121d81f2ec6496fd": "Could not save workspace",
+  "cb0d9494d5cc454a": "Could not delete workspace",
+  "2e7d9ae2117247f8": "Edit workspace",
+  "53f9c8e2d790a3a5": "Work",
+  "690b200c64262f5d": "Default project",
+  "1b2311dffcce4966": "The sidebar lists only these projects while the workspace is picked. New threads go to its default project.",
+  "3a16e63273d7d383": "Projects",
+  "5e1a41416b259e90": "Default project",
+  "aba29e77e52bca46": "Delete",
+  "3c5f5e578db75d62": "Switch workspace",
+  "65b78fe549b5eb6b": "Current",
+  "769d39ab79534982": "Manage workspaces"
 }

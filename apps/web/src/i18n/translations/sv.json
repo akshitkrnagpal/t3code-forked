@@ -23609,5 +23609,20 @@
   "f11cf0f6b07c914a": "Överordnat projekt",
   "d22fd131ce18c05c": "Andra projekt ligger under det här, så det stannar på översta nivån.",
   "05c652fa1c6c9899": "Visar projektet under ett annat i projektmenyn. När du väljer det överordnade projektet visas även det här projektets trådar.",
-  "a87212dee280b4c9": "Inget"
+  "a87212dee280b4c9": "Inget",
+  "327681699b706e04": "Arbetsytor",
+  "d25bcb99a22707c6": "Alla",
+  "9cdc47e548dd330a": "Ny arbetsyta",
+  "121d81f2ec6496fd": "Det gick inte att spara arbetsytan",
+  "cb0d9494d5cc454a": "Det gick inte att ta bort arbetsytan",
+  "2e7d9ae2117247f8": "Redigera arbetsyta",
+  "53f9c8e2d790a3a5": "Jobb",
+  "690b200c64262f5d": "Standardprojekt",
+  "1b2311dffcce4966": "När arbetsytan är vald visar sidofältet bara de här projekten. Nya trådar hamnar i dess standardprojekt.",
+  "3a16e63273d7d383": "Projekt",
+  "5e1a41416b259e90": "Standardprojekt",
+  "aba29e77e52bca46": "Ta bort",
+  "3c5f5e578db75d62": "Byt arbetsyta",
+  "65b78fe549b5eb6b": "Aktuell",
+  "769d39ab79534982": "Hantera arbetsytor"
 }
